@@ -1,44 +1,80 @@
-# AI Engineering Skills
+# ArchFoundry
 
-Use [architecture-first](skills/architecture-first/SKILL.md) to review a design before you commit to it. The skill helps an AI coding assistant identify missing requirements, compare options and explain risks. It returns advice in the conversation. It must leave project files unchanged and must not run builds, tests or implementation work.
+**Think architecture. Build with confidence.**
 
-## Try a review
+Use [`architecture-first`](skills/architecture-first/SKILL.md) with your AI coding assistant to compare designs, uncover risks and decide what to investigate next. You get advice in the conversation. The skill must not edit files, run builds or tests, or implement a decision. Enforce read-only access with project permissions.
 
-Choose the question closest to your situation. Include the constraints that could change the answer.
+## Quick Start
 
-| Mode | Example request |
-|---|---|
-| Greenfield | “We need a small internal directory. Which requirements would change the design? Compare two approaches and defer choices that depend on missing answers.” |
-| Brownfield | “Review the current application against its documented decisions. Rank the risks, cite evidence and flag anything you could not verify.” |
-| Evolution | “We plan to add asynchronous processing. Compare it with keeping the current design. Explain compatibility, migration and rollback.” |
+Open a Git project where you may install skills. [Check assistant compatibility](guides/install.md#choose-one-destination) or [install manually](guides/install.md).
 
-Ask for more detail on one decision at a time. Review the evidence and assumptions before acting. A design choice alone does not authorise changes. Start separately authorised implementation outside this assessment.
+For AI-assisted setup, paste the prompt below into a normal session at the project root with download and write access. Confirm your assistant and choose **Personal** for a local trial excluded from Git, or **Shared** for authorised team use. The Personal flow was tested with Codex CLI 0.180.0 on Windows.
+
+```text
+Install ArchFoundry's architecture-first v0.1.0 at this project root.
+Use setup permissions, not the assessment skill. Confirm the assistant and
+visibility (Personal for a permitted trial, Shared for authorised adoption).
+Check policy, existing copies, pins, edits and Git rules. Stop on conflicts,
+existing installs or uncertainty. Preserve governance and back up affected
+rules privately. Never upload project data, execute downloads or stage files.
+
+Check https://github.com/abhilashghare/archfoundry/releases/tag/v0.1.0
+and its tag against commit 6d4466fcda5b9f0e5f3f4f077baf067fab992292.
+Download that commit's ZIP and the release SHA256SUMS outside the project.
+Require this SHA-256 for SHA256SUMS:
+2a84236dad32cbc3d12f6b6ae52839fb39e49989f45122d408bc4a7eee9f6c71
+Verify all 11 files byte-for-byte. Stop on errors, extras or missing evidence.
+
+For Personal, protect every new file (including pin, licence and manifest)
+before writing. In Git's local info/exclude, add only missing exact file
+rules once between these two comment lines:
+# Begin architecture-first personal
+# End architecture-first personal
+Record ownership privately. For Shared, verify tracking and preserve raw bytes.
+Copy the full skill into the supported project skills folder, keeping
+its name. Retain LICENSE and SHA256SUMS beside the pin. Never overwrite.
+Use existing lock conventions or .archfoundry/architecture-first/pin.json
+with name, scope, path, source, version, commit, installationMode (personal
+or shared), manifest, manifestSha256 and any active governance revision.
+Recheck hashes, visibility and staging. Undo only your changes on failure.
+
+Confirm the active path and policy in a fresh session if permitted. Otherwise
+report discovery pending with exact steps. Report checks and gaps. Do not
+commit, push, publish or change global settings.
+```
+
+### First assessment
+
+Check the setup report against the [installation checks](guides/install.md#verify-the-installation). Open a **fresh read-only session** at the project root. Confirm the assistant lists the intended local skill and any required policy. In Codex, try the following. For other clients, select the skill and use the question alone.
+
+```text
+$architecture-first
+We need a small internal directory. Which requirements would change the
+design? Compare two approaches and defer choices that need more evidence.
+```
+
+Expect a **Greenfield** review that compares options such as using an existing directory or building a dedicated app, states assumptions and leaves files unchanged. Stop if discovery fails or file changes are attempted.
+
+## Choose a review
+
+| Mode | When to use it | Example question |
+|---|---|---|
+| Greenfield | Design a new system | Which constraints would change our design? |
+| Brownfield | Examine an existing system | Which risks can you substantiate from project evidence? |
+| Evolution | Evaluate a change | Should we queue requests or keep the current design? Compare migration and rollback. |
 
 ## Install v0.1.0
 
-Use an assistant that supports project-local skills. Check that the project permits the assistant and the material it can read. Avoid sending secrets or confidential inputs. The instructions guide assistant behaviour. Use actual access controls for read-only work.
-
-1. **Verify the source.** Use the full public commit ID in the trusted release record for `v0.1.0`. Obtain the tree at that revision and the corresponding `SHA256SUMS` release attachment. Avoid a moving branch. If either the revision or manifest cannot be verified, stop.
-2. **Verify the files.** From the extracted root, compare the raw SHA-256 of every listed file with the trusted manifest. For example, on a system with GNU coreutils, run `sha256sum --check ../SHA256SUMS` with the attachment in the parent directory. On Windows, use `Get-FileHash -Algorithm SHA256 -LiteralPath .\skills\architecture-first\SKILL.md` for the entry file and repeat for every listed path. Resolve mismatches before copying. Git checkout can convert line endings.
-3. **Choose visibility.** First inspect existing installations, pins, instructions and local edits. For a new team installation, prefer **Shared** when the project permits tracking the reviewed files. For a permitted **Personal** trial, use local exclusions for the exact untracked files and verify they remain ignored and absent from staging. Keep tracked instructions untouched. Preserve existing visibility unless a migration is explicitly authorised.
-4. **Copy the entire folder** `skills/architecture-first/` into your assistant’s supported skill directory. For example, a project using [Codex skills](https://developers.openai.com/codex/skills/) can use `.agents/skills/architecture-first/SKILL.md` with the sibling `references/` and `assets/` directories intact. Keep the supplied MIT notice with the installed material without replacing the project’s own licence. Do not overwrite an existing installation.
-5. **Record and check the pin.** In the project’s existing pin or lock format, record the skill name, location, source, version, full public commit, hashes and `installationMode` (`shared` or `personal`). Include the governance revision if used. Keep sensitive metadata private. For Shared files, check applicable Git attributes and preserve exact bytes across clones, using reviewed exact-path `-text` rules where needed. Compare installed bytes with the manifest again.
-6. **Check discovery.** Start a fresh session at the project root. Confirm that the assistant finds the intended skill and policy before relying on them. In Codex, try `$architecture-first` followed by an example above. If it is missing, check the workspace root, folder nesting, assistant support and duplicate installations. Explicit invocation and automatic selection are separate checks.
+[Release and checksums](https://github.com/abhilashghare/archfoundry/releases/tag/v0.1.0) · [Windows, macOS and Linux instructions](guides/install.md) · [Discovery and troubleshooting](guides/operations.md#troubleshooting)
 
 ## Optional shared governance
 
-Visibility and governance are independent. Preserve existing project decisions, stricter rules and authorised opt-outs. For a new adoption with no stricter rule or preference, use **advisory**. The assistant advises and an authorised human decides. **Strict** requires verifiable formal review for significant decisions. Mandatory controls apply in both modes.
-
-For active governance, reuse a compatible installation or copy the whole [governance directory](governance/GOVERNANCE.md) from the same pinned release once outside the skill directory. Record the mode, scope, authority, policy revision, project-relative core path and decision records in the project’s policy. Have each assistant’s automatically loaded project instructions point to that policy at task start and resumption. Keep private paths out of shared instructions. Verify discovery from a fresh session.
-
-An authorised standalone installation can omit the optional files. If an expected policy is missing, ambiguous or incompatible, pause dependent work and resolve the gap. A missing file cannot establish an opt-out.
+Standalone use is possible where permitted. [Advisory and Strict examples](guides/operations.md#optional-governance) explain who decides and when formal review is required. Assessment never authorises implementation.
 
 ## Upgrade or roll back
 
-Review the release notes and all skills using a shared policy before upgrading. Keep a verified recovery copy of the prior files, pins, settings, local edits and tracking rules. Test the new revision separately, then deliberately update only the chosen installation. Recheck hashes, visibility and discovery. On failure, restore the prior verified state together, preserve intervening edits and repeat verification. Never fall back silently to a different version.
+Keep installations pinned until a deliberate upgrade. [Upgrade, recovery and removal](guides/operations.md#upgrade-and-rollback) preserve local changes and project policy.
 
 ## Limits and licence
 
-Discovery varies by client and workspace. Reviews can be verbose or suggest technology too early. Check assumptions and required approvals yourself. The skill does not enforce file permissions, approval gates or runtime version selection.
-
-The v0.1.0 distribution uses the MIT licence. Keep the copyright and permission notices in the release’s `LICENSE` with copies or substantial portions.
+Discovery and response quality vary. Verify advice and approvals yourself. The skill cannot enforce permissions or runtime pins. Keep the [MIT notice](https://github.com/abhilashghare/archfoundry/blob/v0.1.0/LICENSE) with copies or substantial portions.
