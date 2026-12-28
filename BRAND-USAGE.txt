@@ -1,0 +1,21 @@
+ArchFoundry brand usage terms
+
+These terms apply only to the following artwork, including copies of it
+embedded in other materials:
+
+  logo.svg           ArchFoundry logo
+  favicon.svg        ArchFoundry favicon
+  github-banner.svg  ArchFoundry banner
+
+These files are excluded from the website's MIT License. You may copy,
+display and distribute the unmodified artwork to identify ArchFoundry.
+For example, you may include the original logo in a guide to ArchFoundry.
+
+Do not imply that ArchFoundry endorses, sponsors or is affiliated with
+you, your project or your use of the artwork.
+
+For modifications or other uses, obtain permission from the rights holder
+unless applicable law or an existing permission allows your use.
+
+These terms do not restrict the MIT-licensed website code or documentation
+or any rights granted with ArchFoundry v0.1.0. See LICENSE.txt.

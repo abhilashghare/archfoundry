@@ -1,0 +1,190 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ArchFoundry • Architecture reviews for AI coding assistants</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="demo.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main">
+  <a class="brand" href="./index.html"><img src="logo.svg" alt="" width="63" height="52">Arch<span>Foundry</span></a>
+  <a href="#modes">Assessment modes</a><a href="#oversight">Human oversight</a>
+  <a class="outline" href="https://github.com/abhilashghare/archfoundry">GitHub ↗</a>
+</nav></header>
+<main id="main">
+  <section class="hero">
+    <div>
+      <p class="label">Architecture-first skill &nbsp; / &nbsp; v0.1.0</p>
+      <h1>Think architecture.<br><span>Build with confidence.</span></h1>
+      <p>Use your AI coding assistant to compare designs, uncover risks and weigh trade-offs before you write code.</p>
+      <div class="actions"><a class="primary" href="#start">Get started &nbsp; →</a><a href="#modes">Explore modes ↓</a></div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 500 430" role="img" aria-label="Review workflow. Start with evidence, compare options and bring the recommendation to a human decision.">
+        <defs>
+          <linearGradient id="glass" x2="1" y2=".6">
+            <stop stop-color="#0851ca"/><stop offset="1" stop-color="#08224c"/>
+          </linearGradient>
+          <pattern id="mesh" width="48" height="24" patternUnits="userSpaceOnUse">
+            <path d="M0 0L48 24M0 24L48 0" stroke="#66deff" opacity=".36"/>
+          </pattern>
+          <g id="plate" stroke="currentColor" stroke-linejoin="round">
+            <path fill="#073784" d="M-144 0V10L0 82L144 10V0"/>
+            <path fill="url(#glass)" d="M-144 0L0 -72L144 0L0 72Z"/>
+            <path fill="url(#mesh)" d="M-144 0L0 -72L144 0L0 72Z"/>
+            <circle r="4" cy="72" fill="currentColor"/>
+          </g>
+          <g id="cube" stroke="#9cffff" stroke-linejoin="round">
+            <path fill="#007fee" d="M-28 0L0 14L28 0V-32L0 -46L-28 -32Z"/>
+            <path fill="#0b47ae" d="M0 14V-18L28 -32V0Z"/>
+            <path fill="#2aeaff" d="M-28 -32L0 -46L28 -32L0 -18Z"/>
+          </g>
+        </defs>
+        <path stroke="#327fc8" stroke-dasharray="4 6" fill="none" d="M96 83V337M384 83V337M240 20V411M48 316L432 124M48 124L432 316"/>
+        <g transform="translate(240 310)" class="layer">
+          <use href="#plate"/><use href="#cube" x="-72"/><use href="#cube" x="72"/><use href="#cube" y="36"/>
+          <path d="M0 72L-30 91H-208" fill="none" stroke="currentColor"/>
+          <text x="-208" y="78">01 / EVIDENCE</text>
+        </g>
+        <g transform="translate(240 207)" class="layer">
+          <use href="#plate"/><use href="#cube" x="-54"/><use href="#cube" x="54"/>
+          <path d="M144 0L167 18H246" fill="none" stroke="currentColor"/>
+          <text x="125" y="39">02 / OPTIONS</text>
+        </g>
+        <g transform="translate(240 105)" class="layer">
+          <use href="#plate"/><use href="#cube" transform="scale(1.45)"/>
+          <path d="M-144 0L-176 -32H-218" fill="none" stroke="currentColor"/>
+          <text x="-218" y="-45">03 / DECISION</text>
+        </g>
+      </svg>
+    </figure>
+  </section>
+  <section id="modes">
+    <p class="label">Assessment modes</p>
+    <h2>Where are you starting?</h2>
+    <p>Pick a mode to explore a prewritten example. No AI request is sent.</p>
+    <div class="choices" role="group" aria-label="Choose an example">
+      <a href="#case-0" class="choice">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="54" height="54">
+          <path d="M32 5L58 18L32 31L6 18ZM6 18V46L32 59L58 46V18M32 31V59M19 11L45 24M45 11L19 24" stroke="currentColor" fill="#007fff33" stroke-width="2"/>
+        </svg>
+        <strong>Greenfield</strong>Design a new system
+      </a>
+      <a href="#case-1" class="choice">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="54" height="54">
+          <path d="M22 4H42V20H22ZM32 20V31M12 40V31H52V40M2 40H22V56H2ZM42 40H62V56H42Z" stroke="currentColor" fill="#007fff33" stroke-width="2"/>
+        </svg>
+        <strong>Brownfield</strong>Review an existing system
+      </a>
+      <a href="#case-2" class="choice">
+        <svg aria-hidden="true" viewBox="0 0 64 64" width="54" height="54">
+          <path d="M2 13L19 5L36 13L19 22ZM2 13V32L19 41V22M28 31L45 23L62 31L45 40ZM28 31V50L45 59L62 50V31M45 40V59M44 8H57V19M50 13L57 20L64 13" stroke="currentColor" fill="#007fff33" stroke-width="2"/>
+        </svg>
+        <strong>Evolution</strong>Evaluate a proposed change
+      </a>
+    </div>
+    <div class="workflow">
+      <p class="label">Assessment workflow</p>
+      <ol class="flow">
+        <li>Ask</li><li>Check evidence</li><li>Compare options</li><li>Human review</li>
+      </ol>
+    </div>
+    <article id="case-0" class="example" aria-label="Greenfield demonstration">
+      <div>
+        <h3>Greenfield prompt</h3>
+        <p class="prompt">Design a directory for 80 people. Compare a static list with a searchable app. What would change the decision?</p>
+        <button hidden type="button">Copy prompt</button>
+        <small role="status"></small>
+      </div>
+      <div>
+        <h3>Illustrative output</h3>
+        <dl>
+          <div><dt>Evidence &amp; gaps</dt><dd>How often do roles change, and who can see contact details?</dd></div>
+          <div><dt>Trade-offs</dt><dd>A static list has little upkeep. An app supports live edits but needs access controls and maintenance.</dd></div>
+          <div><dt>For your review</dt><dd>Start with a restricted list if weekly updates suffice. Confirm who owns updates before choosing.</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article id="case-1" class="example" aria-label="Brownfield demonstration">
+      <div>
+        <h3>Brownfield prompt</h3>
+        <p class="prompt">Our import job retries after a timeout. The log shows two receipts for one order. Review the risks and gaps in evidence.</p>
+        <button hidden type="button">Copy prompt</button>
+        <small role="status"></small>
+      </div>
+      <div>
+        <h3>Illustrative output</h3>
+        <dl>
+          <div><dt>Evidence &amp; gaps</dt><dd>Two receipts share an order ID. There’s no evidence yet of two payments.</dd></div>
+          <div><dt>Trade-offs</dt><dd>A retry could repeat a write, or a notification could have been delivered twice.</dd></div>
+          <div><dt>For your review</dt><dd>Check payment records first. Trace one retry through both systems before changing the job.</dd></div>
+        </dl>
+      </div>
+    </article>
+    <article id="case-2" class="example" aria-label="Evolution demonstration">
+      <div>
+        <h3>Evolution prompt</h3>
+        <p class="prompt">Should we queue report generation? Requests time out after 30 seconds and some reports take a minute. Include rollback.</p>
+        <button hidden type="button">Copy prompt</button>
+        <small role="status"></small>
+      </div>
+      <div>
+        <h3>Illustrative output</h3>
+        <dl>
+          <div><dt>Evidence &amp; gaps</dt><dd>Long reports outlast the request. Can users accept a download link later?</dd></div>
+          <div><dt>Trade-offs</dt><dd>Direct requests stay simple. A queue avoids waiting but adds retries, storage and job tracking.</dd></div>
+          <div><dt>For your review</dt><dd>Pilot queued delivery for slow reports. Keep the direct path and drain pending jobs before rollback.</dd></div>
+        </dl>
+      </div>
+    </article>
+  </section>
+  <section id="oversight">
+    <p class="label">Human oversight</p>
+    <h2>You make the decision.</h2>
+    <p>Shared governance is optional. For significant decisions, follow your project’s approval rules.</p>
+    <div class="pair">
+      <article>
+        <h3>Advisory</h3>
+        <p class="route">Advice → Human decision</p>
+        <p>An authorised person chooses an option. Record the choice and any limits on verification.</p>
+      </article>
+      <article>
+        <h3>Strict</h3>
+        <p class="route">Advice → Formal review → Approval</p>
+        <p>Pause dependent work until formal approval is verified for the exact change and its conditions.</p>
+      </article>
+    </div>
+    <p>Both modes keep mandatory controls. Enforce read-only access with project permissions and authorise implementation separately.</p>
+    <a href="https://github.com/abhilashghare/archfoundry/blob/main/guides/operations.md#optional-governance">Explore optional governance ↗</a>
+  </section>
+  <section id="start">
+    <p class="label">Quick start / v0.1.0</p>
+    <h2>Run your first review.</h2>
+    <div class="pair">
+      <div>
+        <h3>Assistant compatibility</h3>
+        <p class="route">Codex CLI · Windows</p>
+        <p>Tested with Codex CLI 0.180.0 in Personal mode. See <a href="https://github.com/abhilashghare/archfoundry/blob/main/guides/install.md#choose-one-destination">assistant paths and test coverage</a> for Copilot and Claude Code.</p>
+        <a class="primary" href="https://github.com/abhilashghare/archfoundry/blob/main/README.md#quick-start">AI-assisted setup ↗</a>
+        <p><a href="https://github.com/abhilashghare/archfoundry/blob/main/guides/install.md">Manual installation ↗</a></p>
+      </div>
+      <ol class="install">
+        <li><strong>Verify.</strong> Get <a href="https://github.com/abhilashghare/archfoundry/releases/tag/v0.1.0">v0.1.0</a> at the listed commit. Check all 11 release files against <code>SHA256SUMS</code>. Stop on a mismatch.</li>
+        <li><strong>Choose visibility.</strong> Use Shared for approved team tracking or Personal for an authorised local trial.</li>
+        <li><strong>Install and pin.</strong> Copy the entire <code>skills/architecture-first/</code> folder into your assistant’s skill directory. Keep the MIT notice, record the revision and recheck hashes.</li>
+        <li><strong>Try it.</strong> In a fresh project session, confirm discovery. In Codex, try <code>$architecture-first</code> followed by an <a href="#modes">example prompt</a>.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="LICENSE.txt" rel="license">Website code and docs (MIT)</a>
+  <a href="BRAND-USAGE.txt">Brand usage terms</a>
+  <a href="https://github.com/abhilashghare/archfoundry">View on GitHub ↗</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,158 @@
+﻿* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --cyan: #40efff;
+  --line: #23426a;
+  --blue: #008aff;
+  font: 100%/1.6 "Segoe UI", Arial, sans-serif;
+  color: #f7fbff;
+  background: #020d2b;
+}
+body, figure, h1, h2, h3 { margin: 0 }
+body {
+  background: radial-gradient(ellipse at 77% 16rem, #06377988, transparent 32rem),
+    linear-gradient(#15366a30 1px,transparent 1px) center top / 48px 48px,
+    linear-gradient(90deg,#15366a30 1px,transparent 1px) center top / 48px 48px;
+}
+nav, main, footer { width: min(90%, 1190px); margin: auto }
+header { background: #020d2bf2; border-bottom: 1px solid var(--line) }
+nav, .actions, footer { display: flex; align-items: center; gap: 1rem 2rem; flex-wrap: wrap }
+nav { padding: 1rem 0; font-size: .95rem }
+a, span, .choice svg, .label { color: var(--cyan) }
+a { font-weight: 600; text-underline-offset: .25em }
+nav a, .actions a { color: white; text-decoration: none }
+a:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid white; outline-offset: 4px }
+.skip { position: absolute; left: 1rem; top: -10rem; padding: .6rem; background: #020d2b }
+.skip:focus { top: 1rem }
+.brand { display: flex; align-items: center; margin-right: auto; letter-spacing: -.055em; font: bold 1.6rem Arial, sans-serif }
+.brand img { margin-right: .45rem }
+.outline, .primary { border: 1px solid #80beff; padding: .48rem 1rem; border-radius: .55rem }
+a.primary { display: inline-block; color: #011434; background: linear-gradient(110deg,var(--cyan),#53baff); padding: .9rem 1.45rem; font-weight: 750 }
+section { padding: clamp(3rem,6vw,5.5rem) 0; border-bottom: 1px solid var(--line) }
+.hero { display: grid; grid-template-columns: 55% 45%; align-items: center; padding-block: clamp(3rem,5vw,5rem) }
+.label, .layer text { font: bold .84rem/1.5 Consolas, monospace; letter-spacing: .1em; text-transform: uppercase }
+.label { margin: 0 0 1.1rem }
+.label::before { content: ""; display: inline-block; vertical-align: middle; width: 2rem; height: 2px; margin-right: .75rem; background: var(--blue) }
+h1, h2, h3 { letter-spacing: -.055em; line-height: 1.09 }
+h1 { font-size: clamp(2.5rem,5vw,4.15rem) }
+h2 { font-size: clamp(2rem,4vw,3rem) }
+h3 { font-size: 1.65rem; margin-top: 1rem }
+p, li { color: #c2d4ee; font-size: 1.13rem; max-width: 66ch }
+.hero p:not(.label) { max-width: 46ch; margin-block: 1.5rem 2rem }
+figure svg { display: block; width: 100%; max-width: 34rem; margin: auto }
+.layer { color: #54bcff }
+.layer text { fill: #bcecff; font-size: 15px; letter-spacing: .03em }
+@media (prefers-reduced-motion: no-preference) {
+  .layer { animation: highlight 1.7s ease-in-out }
+  .layer:nth-of-type(2) { animation-delay: 1.3s }
+  .layer:nth-of-type(3) { animation-delay: 2.6s }
+  @keyframes highlight {
+    45% { color: var(--cyan); filter: brightness(1.5) drop-shadow(0 0 7px #00aeff) }
+  }
+}
+article { padding: 1.7rem; border: 1px solid var(--line); background: linear-gradient(145deg,#0c2248,#04122f); border-radius: 1rem }
+article:focus-within, article:hover { border-color: var(--blue) }
+article p { font-size: 1rem }
+li { padding: .45rem 0 }
+li::marker { color: var(--cyan) }
+footer { justify-content: space-between; padding: 2rem 0 }
+@media (max-width: 56rem) {
+  .hero { grid-template-columns: 100%; gap: 2rem }
+  h1 { font-size: clamp(2rem,8.5vw,4rem) }
+  nav { gap: .9rem 1.2rem }
+  nav .brand { width: 100% }
+  nav .outline { padding: 0; border: none }
+}
+@media (max-width: 30rem) {
+  nav { font-size: .9rem }
+  .label { font-size: .75rem; letter-spacing: .05em }
+  .actions { gap: 1rem }
+  .primary { padding: .75rem 1rem }
+  .layer text { font-size: 17px }
+}
+button { font: inherit; cursor: pointer; color: inherit }
+button, .choice { border: 1px solid #6298cd; border-radius: .7rem; background: #0a2046 }
+button { padding: .65rem 1rem; font-weight: 600 }
+button:hover, .choice:hover, .choice[aria-pressed=true] { background: #103267; border-color: var(--cyan) }
+.choices, .pair, .example { display: grid; gap: 1.25rem; margin-top: 2rem }
+.choices { grid-template-columns: repeat(3, 1fr) }
+.choice { scroll-margin-top: .75rem; display: block; padding: 1.3rem; text-align: left; color: #d3e5ff; font-weight: 400; text-decoration: none }
+.choice strong { display: block; font-size: 1.4rem; color: white }
+.choice[aria-pressed=true] { box-shadow: inset 0 -4px var(--cyan) }
+.choice[aria-pressed=true] strong::after { content: " ✓"; color: var(--cyan) }
+.workflow { margin: 2.2rem 0 }
+.flow { display: flex; list-style: none; padding: 0; gap: 1rem; counter-reset: step }
+.flow li { flex: 1; position: relative; font-size: 1rem; font-weight: 600 }
+.flow li::before {
+  counter-increment: step; content: "0" counter(step);
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
+  border-radius: 50%; border: 1px solid var(--blue); color: var(--cyan); margin-bottom: .5rem;
+}
+.flow li:not(:last-child)::after {
+  content: ""; position: absolute; left: 3rem; right: -.5rem; top: 1.7rem; height: 2px;
+  background: linear-gradient(90deg,var(--blue),var(--cyan));
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .playing li::before { animation: pulse 1s forwards }
+  .playing li:nth-child(2)::before { animation-delay: .85s }
+  .playing li:nth-child(3)::before { animation-delay: 1.7s }
+  .playing li:nth-child(4)::before { animation-delay: 2.55s }
+  @keyframes pulse {
+    50% { box-shadow: 0 0 20px #008aff; transform: scale(1.12) }
+    0%,100% { background: var(--cyan); color: #020d2b }
+  }
+}
+.example, .pair { grid-template-columns: 1fr 1.35fr; gap: 2rem }
+#oversight .pair { grid-template-columns: 1fr 1fr }
+article h3 { margin-top: 0 }
+.example > div + div { border-left: 1px solid #416491; padding-left: 2rem }
+.prompt { user-select: all; font-family: Consolas, monospace }
+.route, dt, code { color: var(--cyan) }
+dt { font-weight: bold; margin-top: .75rem }
+dd, dl, .install { margin: 0 }
+dd { color: #d7e6fc }
+small { display: block; margin-top: .5rem }
+code { overflow-wrap: anywhere }
+.install { padding-left: 1.5rem }
+@media screen and (max-width: 56rem) {
+  .choices, .pair, .example, #oversight .pair { grid-template-columns: 100%; gap: 1rem }
+  .choice { padding: .75rem }
+  .choice svg { float: left; margin-right: 1rem; width: 2.5rem }
+  .choice strong { font-size: 1.1rem }
+  .example > div + div { border: none; padding: 1rem 0 0; border-top: 1px solid var(--line) }
+}
+@media screen and (max-width: 40rem) {
+  .flow { flex-direction: column; gap: .6rem }
+  .flow li { display: flex; align-items: center; gap: 1rem; padding: 0 }
+  .flow li::before { margin: 0 }
+  .flow li:not(:last-child)::after { top: 100%; height: .6rem; left: 1.25rem; width: 2px }
+  article { padding: 1.1rem }
+}
+@media screen {
+  .inactive { display: none }
+}
+@page { margin: 14mm }
+@media print {
+  :root { color-scheme: light; font: 10pt/1.35 Arial, sans-serif }
+  *, *::before, *::after {
+    background: none !important; color: black !important; box-shadow: none !important;
+    animation: none !important; border-color: #888 !important;
+  }
+  footer, .skip, nav > :not(.brand), figure, .actions, .choices, button, small, .label::before { display: none }
+  nav, main, .hero, .pair, .example { display: block; width: auto; margin: 0 }
+  .brand img { display: none }
+  nav, section, .hero, article { padding: 4pt 0 }
+  article { border: 0; break-inside: avoid }
+  .example > div + div { border: 0; padding: 0 }
+  h1, h2, h3, .label { margin: 4pt 0; break-after: avoid }
+  h1 { font-size: 20pt }
+  h2 { font-size: 16pt }
+  h3 { font-size: 12pt }
+  p, .hero p:not(.label), li, dt, .workflow, .label { margin: 3pt 0; max-width: none }
+  .flow { margin: 0; break-inside: avoid; gap: 0 }
+  .flow li::before, .flow li::after { display: none }
+  .flow li:not(:last-child)::after { display: inline; position: static; content: " →" }
+  a.primary { padding: 0; border: none; display: inline }
+  a.primary::after { content: " " attr(href); overflow-wrap: anywhere; font-size: 9pt }
+}
