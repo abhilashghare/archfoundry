@@ -2,7 +2,7 @@
 
 [Quick Start](../README.md#quick-start) · [Windows](#windows-powershell) · [macOS and Linux](#macos-and-linux) · [Visibility](#choose-visibility) · [Pin](#record-the-pin) · [Verify](#verify-the-installation)
 
-Use a permitted Git project, an assistant with project skills enabled and a fresh terminal at the project root. Run only the blocks for your shell, in order, in the same terminal. **Stop on any error or unexpected result.** Keep credentials and private project content out of downloads and prompts.
+Use a permitted Git project, an assistant with project skills enabled and a fresh terminal at the project root. Choose your assistant, visibility and governance before writing. Run only the blocks for your shell, in order, in the same terminal. **Stop on any error or unexpected result.** Keep credentials and private project content out of downloads and prompts.
 
 ## Choose one destination
 
@@ -12,15 +12,31 @@ Use a permitted Git project, an assistant with project skills enabled and a fres
 | [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `.github/skills/architecture-first/` or `.agents/skills/architecture-first/` | The [v0.1.0 release](https://github.com/abhilashghare/archfoundry/releases/tag/v0.1.0) reports discovery in selected setups. This walkthrough is untested in Copilot. Check your client's skills list. |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/architecture-first/` | Vendor-documented path. ArchFoundry execution untested. Check for `/architecture-first`. |
 
-Manual tests covered PowerShell Personal and Git Bash Shared setup on Windows. Linux checks used a downloaded archive for extraction, verification and copying. Native macOS, automatic skill selection and AI-assisted Shared setup remain untested.
+## Tested combinations
+
+On Windows with Codex CLI 0.180.0, fresh sessions discovered the skill after Personal Advisory, Shared Strict and Shared standalone setup. Adding Shared Advisory preserved the standalone skill and pin. Repeating Shared Strict setup preserved project instructions, overrides and policy. The Personal Advisory retest confirmed that a separately requested decision was saved to a project file.
+
+Windows manual checks covered PowerShell Personal setup, Git Bash Shared setup and the Git Bash governance copy and hash checks. Earlier Linux checks covered extraction, verification and copying from a downloaded archive only. Full onboarding on Linux, native macOS, Copilot and Claude Code remains unverified. Discovery does not guarantee automatic skill selection.
 
 Examples use `.agents`. For another destination replace **every** `.agents` in paths, rules and the pin with the chosen directory. Avoid duplicate copies. Project-local Personal visibility is different from an assistant's home-directory installation.
 
 ## Before writing
 
-Run `git rev-parse --show-toplevel` and `git status --short --untracked-files=all`. Check local instructions, ignored files, other skill locations, governance, licences and lock records. Identify any existing installation even if excluded from Git. For an existing project with no installation the same steps apply. If already installed, [verify or upgrade](operations.md#upgrade-and-rollback) instead. Preserve a private recovery copy before changing anything. Preserve legacy pins, overrides and visibility. Never follow linked destinations outside the project or overwrite a file.
+Run `git rev-parse --show-toplevel` and `git status --short --untracked-files=all`. Check local instructions, ignored files, other skill locations, governance, licences and lock records. Identify any existing installation even if excluded from Git. For an existing project with no installation the same steps apply. To [add governance without reinstalling](operations.md#add-governance-without-reinstalling), follow that route instead. For other existing installs, [verify or upgrade](operations.md#upgrade-and-rollback) instead. Preserve a private recovery copy before changing anything. Preserve legacy pins, overrides and visibility. Never follow linked destinations outside the project or overwrite a file.
 
 These commands assume new skill and metadata folders and no existing pin convention. Where a convention exists, use its paths and format in all steps instead. For standalone use leave governance unchanged. Resolve any missing required policy before proceeding.
+
+## Choose governance
+
+Choose Personal for an isolated local trial or Shared for authorised team adoption. Visibility does not determine governance. Check [existing policy and authority](operations.md#optional-governance) first.
+
+- **Advisory** is recommended for new adoption absent a stricter rule or existing preference. Record explicit human choices for significant decisions in durable project records.
+- **Strict** requires verifiable formal approval for significant decisions.
+- **Standalone** skips optional governance where permitted. Preserve any authorised opt-out and mandatory controls.
+
+For active governance plan the [policy files, record and instruction entry](operations.md#optional-governance) before copying. Verify automatic loading is supported for your scope.
+
+## Verify the source
 
 Compare the commit and manifest digest below with the [published release](https://github.com/abhilashghare/archfoundry/releases/tag/v0.1.0) and its `SHA256SUMS` asset. Download the immutable source archive, not a moving branch. Use private temporary storage outside the project. Check that the source archive is from the trusted release. Verify all 11 files before installing, even when omitting governance. The 11 checksums apply only to the v0.1.0 archive. These newer onboarding instructions are separate.
 
@@ -79,11 +95,11 @@ meta=.archfoundry/architecture-first
 
 ## Choose visibility
 
-Use one option. Check `git ls-files --stage -- <path>`, `git check-ignore -v --no-index -- <path>` and `git check-attr -a -- <path>` for each proposed file, including parent rules. Replace `<path>` with the actual name. Expect no tracked destination, and review any matching rule. Back up affected rules and local state privately, including previously absent files. Check packaging and sync tools separately from Git.
+Use one option. The examples cover the skill only. Include every new governance file, notice, record and pointer in the same visibility checks. For Personal protect new framework files with exact exclusions and use only a supported private entry. For Shared extend the attribute rules to each new byte-pinned governance file and notice. Check `git ls-files --stage -- <path>`, `git check-ignore -v --no-index -- <path>` and `git check-attr -a -- <path>` for each proposed file, including parent rules. Replace `<path>` with the actual name. Expect no tracked destination, and review any matching rule. Back up affected rules and local state privately, including previously absent files. Check packaging and sync tools separately from Git.
 
 ### Personal trial
 
-Leave tracked files untouched. Run `git rev-parse --git-path info/exclude`. In that local file append only uncovered entries from this block once, preserving existing rules. Use literal, Git-escaped root-relative paths. Never exclude a whole directory or a project instruction file.
+Leave tracked files untouched. Run `git rev-parse --git-path info/exclude`. In that local file append only uncovered entries from this block once, preserving existing rules. Use literal, Git-escaped root-relative paths. Never exclude a whole directory or project-owned instructions. In an empty Codex project the tested Personal setup used a new, locally excluded `AGENTS.override.md`. Use a private entry only if it cannot mask project instructions. Stop if you cannot verify this.
 
 ```gitignore
 # Begin architecture-first personal
@@ -144,6 +160,10 @@ cp -R "$src/skills/architecture-first/." "$skill/"
 cp "$src/LICENSE" "$manifest" "$meta/"
 ```
 
+## Configure governance
+
+For Advisory or Strict, [install or reuse the policy and connect the assistant](operations.md#optional-governance) using the verified source above. Return here to finish the skill pin. For standalone skip this step.
+
 ## Record the pin
 
 Prefer your existing lock format and preserve unknown fields. If none exists, save this example as `.archfoundry/architecture-first/pin.json` at the project root. For Shared use `"shared"`. The manifest contains the per-file hashes. Paths are project-relative.
@@ -193,4 +213,4 @@ cat "$meta/pin.json"
 
 Run `git status --short --untracked-files=all` and `git diff --cached --name-only`. Personal paths must remain ignored and unstaged. Recheck each with `git check-ignore -v -- <path>`. Shared files should be visible for later review with their attributes. Setup never stages or commits. After separately authorised staging, check cached attributes, index bytes and clean checkout hashes with automatic line-ending conversion both enabled and disabled.
 
-Open a fresh session from the root. Check the loaded skill path, policy and version before using the [first assessment prompt](../README.md#first-assessment). Explicit discovery and automatic selection are separate checks. [Troubleshoot or remove the trial](operations.md).
+Open a fresh session from the root. Run the [fresh-session check](operations.md#fresh-session-check) before using the [first assessment prompt](../README.md#first-assessment). Explicit discovery and automatic selection are separate checks. [Troubleshoot or remove the trial](operations.md).
