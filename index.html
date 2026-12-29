@@ -150,7 +150,7 @@
       <article>
         <h3>Advisory</h3>
         <p class="route">Advice → Human decision</p>
-        <p>An authorised person chooses an option. Record the choice and any limits on verification.</p>
+        <p>An authorised person chooses an option. Save the choice and verification limits in a durable project record.</p>
       </article>
       <article>
         <h3>Strict</h3>
@@ -168,15 +168,16 @@
       <div>
         <h3>Assistant compatibility</h3>
         <p class="route">Codex CLI · Windows</p>
-        <p>Tested with Codex CLI 0.180.0 in Personal mode. See <a href="https://github.com/abhilashghare/archfoundry/blob/main/guides/install.md#choose-one-destination">assistant paths and test coverage</a> for Copilot and Claude Code.</p>
+        <p>Windows tests with Codex CLI 0.180.0 covered Personal Advisory, Shared Strict and Shared standalone. Full onboarding elsewhere remains unverified. See <a href="https://github.com/abhilashghare/archfoundry/blob/main/guides/install.md#choose-one-destination">assistant paths and test coverage</a> for Copilot and Claude Code.</p>
         <a class="primary" href="https://github.com/abhilashghare/archfoundry/blob/main/README.md#quick-start">AI-assisted setup ↗</a>
         <p><a href="https://github.com/abhilashghare/archfoundry/blob/main/guides/install.md">Manual installation ↗</a></p>
       </div>
       <ol class="install">
-        <li><strong>Verify.</strong> Get <a href="https://github.com/abhilashghare/archfoundry/releases/tag/v0.1.0">v0.1.0</a> at the listed commit. Check all 11 release files against <code>SHA256SUMS</code>. Stop on a mismatch.</li>
-        <li><strong>Choose visibility.</strong> Use Shared for approved team tracking or Personal for an authorised local trial.</li>
-        <li><strong>Install and pin.</strong> Copy the entire <code>skills/architecture-first/</code> folder into your assistant’s skill directory. Keep the MIT notice, record the revision and recheck hashes.</li>
-        <li><strong>Try it.</strong> In a fresh project session, confirm discovery. In Codex, try <code>$architecture-first</code> followed by an <a href="#modes">example prompt</a>.</li>
+        <li><strong>Verify.</strong> Get <a href="https://github.com/abhilashghare/archfoundry/releases/tag/v0.1.0">v0.1.0</a> at the commit in the installation guide. Check all 11 release files against <code>SHA256SUMS</code>. Stop on a mismatch.</li>
+        <li><strong>Choose Codex, Copilot or Claude Code and visibility.</strong> Use Shared for approved team tracking or Personal for an authorised local trial.</li>
+        <li><strong>Choose governance.</strong> Advisory is the recommended default for new adoption unless existing preferences or stricter rules apply. Choose Strict for formal approval or standalone where permitted. Preserve existing rules and pins. <a href="https://github.com/abhilashghare/archfoundry/blob/main/guides/operations.md#add-governance-without-reinstalling">Add governance to an existing skill</a>.</li>
+        <li><strong>Install and pin.</strong> For new installs copy the entire <code>skills/architecture-first/</code> folder into your assistant’s skill directory. Keep the MIT notice, record the revision and recheck hashes. For Advisory or Strict, install or reuse the policy and connect it to your assistant.</li>
+        <li><strong>Try it.</strong> In a fresh project session, verify skill discovery and check the active policy, mode, revision, scope and authority or confirm standalone use. In Codex, try <code>$architecture-first</code> followed by an <a href="#modes">example prompt</a>.</li>
       </ol>
     </div>
   </section>
