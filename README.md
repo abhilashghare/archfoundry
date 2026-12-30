@@ -80,11 +80,13 @@ Expect a **Greenfield** review that compares options such as using an existing d
 
 ## Choose a review
 
+[Trace four prompts from routing to outcome](guides/workflows.md) and compare governance settings.
+
 | Mode | When to use it | Example question |
 |---|---|---|
 | Greenfield | Design a new system | Which constraints would change our design? |
 | Brownfield | Examine an existing system | Which risks can you substantiate from project evidence? |
-| Evolution | Evaluate a change | Should we queue requests or keep the current design? Compare migration and rollback. |
+| Evolution | Evaluate a change | Evaluate our proposal to replace the single ledger writer with multiple writers partitioned by merchant to scale our payment application from 160 TPS to 500 TPS. Compare migration risks, compatibility and rollback with retaining the single writer. |
 
 ## Install v0.1.0
 
