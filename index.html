@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -7,12 +7,13 @@
   <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
   <script defer src="demo.js"></script>
+  <script defer src="explorer.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><nav aria-label="Main">
   <a class="brand" href="./index.html"><img src="logo.svg" alt="" width="63" height="52">Arch<span>Foundry</span></a>
-  <a href="#modes">Assessment modes</a><a href="#oversight">Human oversight</a>
+  <a href="#modes">Assessment modes</a><a href="#action">In action</a><a href="#oversight">Human oversight</a>
   <a class="outline" href="https://github.com/abhilashghare/archfoundry">GitHub ↗</a>
 </nav></header>
 <main id="main">
@@ -128,19 +129,81 @@
     <article id="case-2" class="example" aria-label="Evolution demonstration">
       <div>
         <h3>Evolution prompt</h3>
-        <p class="prompt">Should we queue report generation? Requests time out after 30 seconds and some reports take a minute. Include rollback.</p>
+        <p class="prompt">Evaluate our proposal to replace the single ledger writer with multiple writers partitioned by merchant to scale our payment application from 160 TPS to 500 TPS. Compare migration risks, compatibility and rollback with retaining the single writer.</p>
         <button hidden type="button">Copy prompt</button>
         <small role="status"></small>
       </div>
       <div>
         <h3>Illustrative output</h3>
         <dl>
-          <div><dt>Evidence &amp; gaps</dt><dd>Long reports outlast the request. Can users accept a download link later?</dd></div>
-          <div><dt>Trade-offs</dt><dd>Direct requests stay simple. A queue avoids waiting but adds retries, storage and job tracking.</dd></div>
-          <div><dt>For your review</dt><dd>Pilot queued delivery for slow reports. Keep the direct path and drain pending jobs before rollback.</dd></div>
+          <div><dt>Evidence &amp; gaps</dt><dd>The ledger has one writer. What evidence shows that it limits throughput?</dd></div>
+          <div><dt>Trade-offs</dt><dd>Merchant partitions could handle writes in parallel. Payments across merchants would need coordination.</dd></div>
+          <div><dt>For your review</dt><dd>Keep one writer until measurements support a change. Check how to reconcile writes before switching back.</dd></div>
         </dl>
       </div>
     </article>
+  </section>
+  <section id="action">
+    <p class="label">Workflow simulation · v0.1.0</p>
+    <h2>ArchFoundry in Action — From Prompt to Architectural Decision</h2>
+    <p>Explore expected paths after installation. Nothing runs in your project. Automatic selection depends on the host assistant. Invoke architecture-first explicitly if needed.</p>
+    <div class="console" hidden>
+      <div class="actions">
+        <label>Scenario <select><option>Routine development</option><option>Greenfield</option><option>Brownfield</option><option>Evolution</option></select></label>
+        <label>Project guidance <select><option>Standalone</option><option selected>Advisory</option><option>Strict</option></select></label>
+      </div>
+    </div>
+    <aside>
+      <p>Standalone · No optional shared policy. The release manifest lists optional files even when they are not installed. Follow project decision and approval rules.</p>
+      <p>Advisory · An authorised person can make an informed explicit choice in conversation unless formal review applies. Record significant choices and overrides before delivery.</p>
+      <p>Strict · Verify formal human approval for significant choices before dependent implementation. Routine authorised work can proceed.</p>
+    </aside>
+    <small>Mandatory controls apply throughout. Shared guidance cannot enforce compliance. Under shared governance, replacing a formally accepted direction requires an approved superseding ADR.</small>
+    <article>
+      <h3>Fix a spelling mistake in the payment validation error message.</h3>
+      <p>Only wording changes. Check that clients do not depend on the exact text. No architecture review is needed. In three Codex trials, two sessions still read skill instructions. None loaded a mode guide.</p>
+      <ul>
+        <li><strong>Correct the text</strong> Preserve validation behaviour and follow project instructions.</li>
+        <li><strong>Verify</strong> Check the rendered message and relevant tests.</li>
+      </ul>
+      <div class="result">The authorised fix is verified. No new architectural decision is needed.</div>
+    </article>
+    <article>
+      <h3>Design a new payment processing application supporting two million transactions per day.</h3>
+      <p>A new system needs design choices. Select architecture-first for Greenfield.</p>
+      <ul>
+        <li><strong>Discover targets</strong> Daily volume hides bursts. Ask about peak load, latency, recovery and duplicate payments.</li>
+        <li><strong>Compare designs</strong> Compare synchronous processing with a durable queue. Weigh immediate confirmation against burst handling.</li>
+        <li><strong>Propose records</strong> If capacity is uncertain, propose a load spike. Propose architecture decision records (ADRs) where useful.</li>
+      </ul>
+      <div class="result">Return design advice and any proposed ADRs in the reply. No spike or implementation runs.</div>
+    </article>
+    <article>
+      <h3>Assess the existing caching strategy in our payment application.</h3>
+      <p>Review current behaviour with architecture-first in Brownfield mode.</p>
+      <ul>
+        <li><strong>Trace reads</strong> Inspect cache keys, expiry, invalidation, observed stale reads and existing ADRs.</li>
+        <li><strong>ADR covers it?</strong> Covered → check compliance and report deviations, such as missing expiry. Gap → compare current expiry with explicit invalidation and request freshness measurements.</li>
+      </ul>
+      <div class="result">Report coverage, risks and any proposed decision in the reply. No cache changes.</div>
+    </article>
+    <article>
+      <h3>Evaluate our proposal to replace the single ledger writer with multiple writers partitioned by merchant to scale our payment application from 160 TPS to 500 TPS. Compare migration risks, compatibility and rollback with retaining the single writer.</h3>
+      <small>One Standalone Codex trial selected Evolution and recommended keeping one writer for now. Advisory and Strict are illustrated for this prompt.</small>
+      <p>Changing who can write to the ledger affects consistency. Use architecture-first to evaluate the proposal in Evolution mode.</p>
+      <ul>
+        <li><strong>Check constraints</strong> Review the single-writer ADR and duplicate-payment safeguards. Is the writer limiting throughput at 160 TPS?</li>
+        <li><strong>Compare writers</strong> Merchant partitions could allow parallel writes. Check ordering, retries and transfers across merchants. Compare with tuning one writer.</li>
+        <li><strong>Plan rollback</strong> Identify when writers diverge. How would you reconcile new entries before returning to one writer without losing or duplicating payments?</li>
+      </ul>
+      <div class="result">Recommend retaining one writer pending measurements and a safe migration plan. No approval, load test or migration follows from this assessment.</div>
+    </article>
+    <div class="player" hidden>
+      <div class="actions"><button>Play</button><button>Pause</button><button>Replay</button><button>Reset</button></div>
+      <div class="track" role="group" aria-label="Select a step to inspect and pause"></div>
+      <p role="status"></p>
+    </div>
+    <p>The human step previews requirements for a future decision. It does not simulate consent. Assessment stops at advice. Recording decisions and implementing changes need separate authority.</p>
   </section>
   <section id="oversight">
     <p class="label">Human oversight</p>
