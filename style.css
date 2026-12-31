@@ -110,11 +110,13 @@ article h3 { margin-top: 0 }
 .prompt { user-select: all; font-family: Consolas, monospace }
 .route, dt, code { color: var(--cyan) }
 dt { font-weight: bold; margin-top: .75rem }
-dd, dl, .install { margin: 0 }
+dd, dl { margin: 0 }
 dd { color: #d7e6fc }
 small { display: block; margin-top: .5rem }
 code { overflow-wrap: anywhere }
-.install { padding-left: 1.5rem }
+.visibility { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem }
+.visibility > div, .pair blockquote { border-left: 3px solid currentColor; padding: .6rem 1rem; overflow-wrap: anywhere; margin: 1rem 0 }
+.visibility p { margin: .4rem 0 0 }
 @media screen and (max-width: 56rem) {
   .choices, .pair, .example, #oversight .pair { grid-template-columns: 100%; gap: 1rem }
   .choice { padding: .75rem }
