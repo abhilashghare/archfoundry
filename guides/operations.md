@@ -2,15 +2,17 @@
 
 [Install](install.md) · [Quick Start](../README.md#quick-start) · [Release record](https://github.com/abhilashghare/archfoundry/releases/tag/v0.1.0)
 
+[Choose visibility and governance](install.md#ai-assisted-installation) | [Check discovery](#fresh-session-check) | [Troubleshoot](#troubleshooting) | [Remove](#safe-uninstallation)
+
 ## Add governance without reinstalling
 
-Select the installed assistant and retain its Personal or Shared visibility. Verify the installed skill, licence and manifest against its own pin. Back up affected state privately. Confirm adoption authority, including any change to an opt-out. Check compatibility with every dependent skill. Stop on incompatible or uncertain state. Leave skill files, overrides and existing pins unchanged. If the original pin describes a standalone install, document the separately authorised activation in project policy. Resolve any binding opt-out first.
+If governance is already active, verify it without edits. Otherwise select the installed assistant and retain its Personal or Shared visibility. Verify the installed skill, licence and manifest against its own pin. Back up affected state privately. Confirm adoption authority, including any change to an opt-out. Check compatibility with every dependent skill. Stop on incompatible or uncertain state. Leave skill files, overrides and existing pins unchanged. If the original pin describes a standalone install, document the separately authorised activation in project policy. Resolve any binding opt-out first.
 
 Follow [governance selection](install.md#choose-governance). If a new copy is needed, run only the [source verification](install.md#verify-the-source) for a compatible revision. Skip skill copy and pin creation. Complete the steps below, recording the governance revision separately in project policy. Recheck the original skill hashes, pin and Git state. A repeat run with matching records should change nothing.
 
 ## Optional governance
 
-Windows Codex tests covered Personal Advisory and Shared Strict. See [tested combinations](install.md#tested-combinations). Adapt the examples below to your project. Installing the skill does not activate a policy. Personal or Shared controls file visibility independently of decision authority. Mandatory organisational, security and project rules always apply.
+Installing the skill does not activate a policy. Personal or Shared controls file visibility independently of decision authority. Mandatory organisational, security and project rules always apply.
 
 For authorised adoption, first check existing policy, other skills and their pins. Reuse a compatible policy. If none exists, copy the complete verified `governance/` folder from the same v0.1.0 archive to a separate location such as `.archfoundry/governance/`. Keep the MIT notice. Apply the [visibility and byte checks](install.md#choose-visibility) to each new file before copying. Verify all three files against their original manifest entries:
 
@@ -20,7 +22,8 @@ For authorised adoption, first check existing policy, other skills and their pin
 
 Before copying, confirm authority, supported automatic loading and unlinked paths. For a **new** policy at the example location use the source verification terminal. Stop on errors. For reuse skip copying and verify against the existing policy's own trusted inventory.
 
-**PowerShell**
+<details>
+<summary>Windows (PowerShell)</summary>
 
 ```powershell
 $gov = '.archfoundry/governance'
@@ -34,7 +37,10 @@ foreach ($row in $rows) {
 }
 ```
 
-**Bash**
+</details>
+
+<details>
+<summary>macOS and Linux (Bash)</summary>
 
 ```bash
 gov=.archfoundry/governance
@@ -46,6 +52,8 @@ mkdir "$gov"
 cp -R "$src/governance/." "$gov/"
 (cd .archfoundry && "${check[@]}" "$work/governance.sha256")
 ```
+
+</details>
 
 For a new skill pin include the governance revision and project-relative path. For an existing pin retain its original contents. Preserve stricter rules and authorised opt-outs. A Personal trial must not change tracked policy or instructions. If private loading is unavailable, stop dependent setup.
 

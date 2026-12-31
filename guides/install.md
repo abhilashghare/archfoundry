@@ -1,8 +1,41 @@
 # Install architecture-first v0.1.0
 
-[Quick Start](../README.md#quick-start) · [Windows](#windows-powershell) · [macOS and Linux](#macos-and-linux) · [Visibility](#choose-visibility) · [Pin](#record-the-pin) · [Verify](#verify-the-installation)
+[Quick Start](../README.md#quick-start) | [Manual installation](#manual-installation) | [Verify](#verify-the-installation) | [Troubleshooting](operations.md#troubleshooting)
 
-Use a permitted Git project, an assistant with project skills enabled and a fresh terminal at the project root. Choose your assistant, visibility and governance before writing. Run only the blocks for your shell, in order, in the same terminal. **Stop on any error or unexpected result.** Keep credentials and private project content out of downloads and prompts.
+## AI-assisted installation
+
+Use this guide in a regular setup session outside the read-only assessment skill. Inspect the project [before writing](#before-writing). **Explain the choices below before asking for confirmation.** Identify the assistant and destination, describe Git visibility and decision requirements, and show the proposed paths and changes. Wait for explicit confirmation of assistant, visibility and governance before changing anything. Stop on uncertainty, conflicts or missing authority.
+
+| Personal | Shared |
+|---|---|
+| Individual use in this project | Authorised team adoption |
+| Local Git exclusions keep setup files out of tracking | Files are eligible for Git tracking after review |
+
+Both are project-local. Neither stages, commits or pushes. Visibility is independent of governance.
+
+## Choose governance
+
+Check [existing policy and authority](operations.md#optional-governance) first.
+
+- **Advisory** is recommended for new adoption absent a stricter rule or existing preference. Record explicit human choices for significant decisions in durable project records.
+- **Strict** requires verifiable formal approval for significant decisions.
+- **Standalone** skips optional governance where permitted. Preserve any authorised opt-out and mandatory controls.
+
+For active governance, plan the [policy files, record and instruction entry](operations.md#optional-governance) before copying. Verify automatic loading is supported for your scope. Check all dependent skills. Reuse compatible policy and verify its three files against its own trusted manifest. Preserve narrower rules and existing instructions. Personal requires private loading without project-owned edits. Shared requires authorised additions without private dependencies.
+
+- **Already governed?** Verify the current setup without changing it.
+- **Already Standalone?** Offer only [adding governance](operations.md#add-governance-without-reinstalling). Preserve the skill, pin and visibility.
+- **New installation?** Follow the manual sequence below, including Git protection, integrity checks, policy activation where selected and pinning.
+
+Never upload project data, execute downloaded content, change global settings, stage, commit, push or publish. On failure [undo only your changes](operations.md#upgrade-and-rollback). Report paths, revisions, choices, checks and gaps. Verify discovery in a fresh session if permitted, otherwise mark it pending and provide the [exact check](operations.md#fresh-session-check).
+
+## Manual installation
+
+1. Choose your assistant below and [governance](#choose-governance) above. Check existing files first.
+2. [Verify the download](#verify-the-source), then [protect Personal files or prepare Shared tracking](#choose-visibility).
+3. [Copy the skill](#copy-the-verified-files), configure any governance, [save the pin](#record-the-pin) and [verify](#verify-the-installation).
+
+Enable project skills and open a fresh terminal at the Git project root. Expand only your shell and visibility option. Run the steps in order in the same terminal. **Stop on any error or unexpected result.** Keep credentials and private project content out of downloads and prompts.
 
 ## Choose one destination
 
@@ -12,35 +45,22 @@ Use a permitted Git project, an assistant with project skills enabled and a fres
 | [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) | `.github/skills/architecture-first/` or `.agents/skills/architecture-first/` | The [v0.1.0 release](https://github.com/abhilashghare/archfoundry/releases/tag/v0.1.0) reports discovery in selected setups. This walkthrough is untested in Copilot. Check your client's skills list. |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/architecture-first/` | Vendor-documented path. ArchFoundry execution untested. Check for `/architecture-first`. |
 
-## Tested combinations
-
-On Windows with Codex CLI 0.180.0, fresh sessions discovered the skill after Personal Advisory, Shared Strict and Shared standalone setup. Adding Shared Advisory preserved the standalone skill and pin. Repeating Shared Strict setup preserved project instructions, overrides and policy. The Personal Advisory retest confirmed that a separately requested decision was saved to a project file.
-
-Windows manual checks covered PowerShell Personal setup, Git Bash Shared setup and the Git Bash governance copy and hash checks. Earlier Linux checks covered extraction, verification and copying from a downloaded archive only. Full onboarding on Linux, native macOS, Copilot and Claude Code remains unverified. Discovery does not guarantee automatic skill selection.
-
 Examples use `.agents`. For another destination replace **every** `.agents` in paths, rules and the pin with the chosen directory. Avoid duplicate copies. Project-local Personal visibility is different from an assistant's home-directory installation.
 
 ## Before writing
 
-Run `git rev-parse --show-toplevel` and `git status --short --untracked-files=all`. Check local instructions, ignored files, other skill locations, governance, licences and lock records. Identify any existing installation even if excluded from Git. For an existing project with no installation the same steps apply. To [add governance without reinstalling](operations.md#add-governance-without-reinstalling), follow that route instead. For other existing installs, [verify or upgrade](operations.md#upgrade-and-rollback) instead. Preserve a private recovery copy before changing anything. Preserve legacy pins, overrides and visibility. Never follow linked destinations outside the project or overwrite a file.
+Run `git rev-parse --show-toplevel` and `git status --short --untracked-files=all`. Check local instructions, ignored files, other skill locations, governance, licences and lock records. Identify any existing installation even if excluded from Git. For existing installations, follow the [existing setup options](#choose-governance). Handle [upgrades](operations.md#upgrade-and-rollback) separately. Preserve a private recovery copy before changing anything. Preserve legacy pins, overrides and visibility. Never follow linked destinations outside the project or overwrite a file.
 
 These commands assume new skill and metadata folders and no existing pin convention. Where a convention exists, use its paths and format in all steps instead. For standalone use leave governance unchanged. Resolve any missing required policy before proceeding.
 
-## Choose governance
-
-Choose Personal for an isolated local trial or Shared for authorised team adoption. Visibility does not determine governance. Check [existing policy and authority](operations.md#optional-governance) first.
-
-- **Advisory** is recommended for new adoption absent a stricter rule or existing preference. Record explicit human choices for significant decisions in durable project records.
-- **Strict** requires verifiable formal approval for significant decisions.
-- **Standalone** skips optional governance where permitted. Preserve any authorised opt-out and mandatory controls.
-
-For active governance plan the [policy files, record and instruction entry](operations.md#optional-governance) before copying. Verify automatic loading is supported for your scope.
-
 ## Verify the source
 
-Compare the commit and manifest digest below with the [published release](https://github.com/abhilashghare/archfoundry/releases/tag/v0.1.0) and its `SHA256SUMS` asset. Download the immutable source archive, not a moving branch. Use private temporary storage outside the project. Check that the source archive is from the trusted release. Verify all 11 files before installing, even when omitting governance. The 11 checksums apply only to the v0.1.0 archive. These newer onboarding instructions are separate.
+Confirm the v0.1.0 tag points to the commit below. Compare the commit and manifest digest below with the [published release](https://github.com/abhilashghare/archfoundry/releases/tag/v0.1.0) and its `SHA256SUMS` asset. Download the immutable source archive, not a moving branch. Use private temporary storage outside the project. Check that the source archive is from the trusted release. Verify all 11 files before installing, even when omitting governance. The 11 checksums apply only to the v0.1.0 archive. These newer onboarding instructions are separate.
 
 ## Windows PowerShell
+
+<details>
+<summary>Download and verify with PowerShell</summary>
 
 Use PowerShell 5.1 or later. Download and authenticate the manifest first.
 
@@ -67,9 +87,12 @@ $skill = '.agents/skills/architecture-first'
 $meta = '.archfoundry/architecture-first'
 ```
 
-Continue with [visibility](#choose-visibility).
+</details>
 
 ## macOS and Linux
+
+<details>
+<summary>Download and verify with Bash</summary>
 
 Use Bash with Git, curl, tar and either macOS `shasum` or Linux `sha256sum`. Run in a fresh Bash shell so an error stops the sequence.
 
@@ -93,11 +116,16 @@ skill=.agents/skills/architecture-first
 meta=.archfoundry/architecture-first
 ```
 
+</details>
+
 ## Choose visibility
 
 Use one option. The examples cover the skill only. Include every new governance file, notice, record and pointer in the same visibility checks. For Personal protect new framework files with exact exclusions and use only a supported private entry. For Shared extend the attribute rules to each new byte-pinned governance file and notice. Check `git ls-files --stage -- <path>`, `git check-ignore -v --no-index -- <path>` and `git check-attr -a -- <path>` for each proposed file, including parent rules. Replace `<path>` with the actual name. Expect no tracked destination, and review any matching rule. Back up affected rules and local state privately, including previously absent files. Check packaging and sync tools separately from Git.
 
 ### Personal trial
+
+<details>
+<summary>Protect individual files with local Git exclusions</summary>
 
 Leave tracked files untouched. Run `git rev-parse --git-path info/exclude`. In that local file append only uncovered entries from this block once, preserving existing rules. Use literal, Git-escaped root-relative paths. Never exclude a whole directory or project-owned instructions. In an empty Codex project the tested Personal setup used a new, locally excluded `AGENTS.override.md`. Use a private entry only if it cannot mask project instructions. Stop if you cannot verify this.
 
@@ -117,9 +145,14 @@ Leave tracked files untouched. Run `git rev-parse --git-path info/exclude`. In t
 
 Record the exact paths and newly owned rules in private installation metadata, including the metadata itself. For example, keep a copy of the added block with the private backup outside the worktree. Keep the `# Begin architecture-first personal` and `# End architecture-first personal` lines around the new rules. The markers alone do not prove ownership. Never claim pre-existing rules. Verify every planned file is ignored and untracked **before** copying. Stop and restore the prior state if isolation fails.
 
+</details>
+
 ### Shared team installation
 
-Use only with project authority. All nine paths above must be eligible for tracking. Resolve blocking exclusions with the project owner. Never force-add. Keep the pin sanitised. For files pinned by raw hash, reuse effective byte-preserving attributes. Otherwise add one exact rule per uncovered file in a labelled block in the root `.gitattributes`, for example:
+<details>
+<summary>Check tracking and preserve original bytes</summary>
+
+Use only with project authority. The six skill files, LICENSE, SHA256SUMS and pin.json must be eligible for tracking. Resolve blocking exclusions with the project owner. Never force-add. Keep the pin sanitised. For files pinned by raw hash, reuse effective byte-preserving attributes. Otherwise add one exact rule per uncovered file in a labelled block in the root `.gitattributes`, for example:
 
 ```gitattributes
 # Begin architecture-first shared
@@ -134,13 +167,16 @@ Use only with project authority. All nine paths above must be eligible for track
 # End architecture-first shared
 ```
 
-Confirm `git check-attr text -- <path>` reports `unset` for each example. Resolve conflicting filters, encoding or nested overrides first. Never change global Git settings.
+Confirm `git check-attr text -- <path>` reports `unset` for each byte-pinned file. Resolve conflicting filters, encoding or nested overrides first. Never change global Git settings.
+
+</details>
 
 ## Copy the verified files
 
-Check the extracted tree for unexpected links before copying. The skill contains six files. Keep the MIT notice and original hashes alongside the pin, separate from the project's licence.
+Reject links in the extracted tree and destination paths before copying. The skill contains six files. Keep the MIT notice and original hashes alongside the pin, separate from the project's licence.
 
-**PowerShell**
+<details>
+<summary>Windows (PowerShell)</summary>
 
 ```powershell
 if ((Test-Path $skill) -or (Test-Path $meta)) { throw 'Existing installation' }
@@ -150,7 +186,10 @@ Copy-Item -Recurse -Path "$src/skills/architecture-first/*" -Destination $skill
 Copy-Item -LiteralPath "$src/LICENSE", $manifest -Destination $meta
 ```
 
-**Bash**
+</details>
+
+<details>
+<summary>macOS and Linux (Bash)</summary>
 
 ```bash
 test ! -e "$skill" && test ! -e "$meta" || exit 1
@@ -159,6 +198,8 @@ mkdir "$meta" "$skill"
 cp -R "$src/skills/architecture-first/." "$skill/"
 cp "$src/LICENSE" "$manifest" "$meta/"
 ```
+
+</details>
 
 ## Configure governance
 
@@ -188,7 +229,8 @@ If governance is active, record its actual revision and location too. This is a 
 
 From the same terminal, verify the saved manifest, six skill files and licence. Check the pin against the release, chosen mode and actual paths.
 
-**PowerShell**
+<details>
+<summary>Windows (PowerShell)</summary>
 
 ```powershell
 if ((Get-FileHash -Algorithm SHA256 "$meta/SHA256SUMS").Hash -ne $digest) { throw 'Manifest mismatch' }
@@ -202,7 +244,10 @@ foreach ($row in Get-Content "$meta/SHA256SUMS") {
 Get-Content "$meta/pin.json"
 ```
 
-**Bash**
+</details>
+
+<details>
+<summary>macOS and Linux (Bash)</summary>
 
 ```bash
 printf '%s  %s\n' "$digest" "$meta/SHA256SUMS" | "${check[@]}"
@@ -211,6 +256,14 @@ sed -n -e "s|  skills/architecture-first/|  $skill/|p" -e "s|  LICENSE$|  $meta/
 cat "$meta/pin.json"
 ```
 
-Run `git status --short --untracked-files=all` and `git diff --cached --name-only`. Personal paths must remain ignored and unstaged. Recheck each with `git check-ignore -v -- <path>`. Shared files should be visible for later review with their attributes. Setup never stages or commits. After separately authorised staging, check cached attributes, index bytes and clean checkout hashes with automatic line-ending conversion both enabled and disabled.
+</details>
+
+Run `git status --short --untracked-files=all` and `git diff --cached --name-only`. Personal paths must remain ignored and unstaged. Recheck each with `git check-ignore -v -- <path>`. Shared files should be visible for later review with their attributes. Setup never stages, commits or pushes. After separately authorised staging, check cached attributes, index bytes and clean checkout hashes with automatic line-ending conversion both enabled and disabled.
 
 Open a fresh session from the root. Run the [fresh-session check](operations.md#fresh-session-check) before using the [first assessment prompt](../README.md#first-assessment). Explicit discovery and automatic selection are separate checks. [Troubleshoot or remove the trial](operations.md).
+
+## Tested combinations
+
+Windows tests with Codex CLI 0.180.0 used the short prompt against the earlier public guide. Fresh sessions found the skill after Personal Advisory, Shared Strict and Shared Standalone setup. Adding Shared Advisory preserved the skill and pin. Repeating Shared Strict preserved instructions, policy and pin. Some assistants listed choices without fully explaining them. Ask for clarification before confirming.
+
+Windows manual command checks covered PowerShell Personal setup, Git Bash Shared setup and the Git Bash governance copy and hash checks. Earlier Linux checks covered extraction, verification and copying from a downloaded archive only. Full onboarding on Linux, native macOS, Copilot and Claude Code remains unverified. Discovery does not guarantee automatic skill selection.

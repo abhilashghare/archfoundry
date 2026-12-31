@@ -6,65 +6,20 @@ Use [`architecture-first`](skills/architecture-first/SKILL.md) with your AI codi
 
 ## Quick Start
 
-Open a Git project where you may install skills. [Check assistant compatibility](guides/install.md#choose-one-destination) or [install manually](guides/install.md).
-
-For AI-assisted setup, paste the prompt below into a normal session at the project root with download and write access. Choose your assistant, **Personal** or **Shared** visibility, then **Advisory** (recommended for new adoption), **Strict** or **standalone** where permitted. Windows Codex tests covered all three choices. See [tested combinations and limits](guides/install.md#tested-combinations). [Add governance to an existing skill](guides/operations.md#add-governance-without-reinstalling) without reinstalling.
+Open an authorised Git project at its root. Paste this into a regular assistant session with download and write access.
 
 ```text
-Install ArchFoundry's architecture-first v0.1.0 at this project root.
-Use setup permissions outside the assessment skill. Ask which assistant
-(Codex, Copilot or Claude Code), Personal (private trial) or Shared
-(authorised team use), and Advisory, Strict or standalone. Recommend
-Advisory for new adoption without a stricter rule or existing preference.
-Check authority, instructions, policies, overrides, copies, pins, edits and
-Git rules first. Preserve existing choices and mandatory controls. Stop
-on conflicts or uncertainty. Back up affected state privately.
-For an existing standalone install, offer governance only. Verify the
-skill and compatibility against its pin. Keep its files, pin and visibility
-unchanged. Skip skill setup below. Reuse verified compatible components.
-If already governed, verify existing configuration without changing it.
-Never upload project data, execute downloads or stage files.
-
-Check https://github.com/abhilashghare/archfoundry/releases/tag/v0.1.0
-and its tag against commit 6d4466fcda5b9f0e5f3f4f077baf067fab992292.
-Download that commit's ZIP and the release SHA256SUMS outside the project.
-Require this SHA-256 for SHA256SUMS:
-2a84236dad32cbc3d12f6b6ae52839fb39e49989f45122d408bc4a7eee9f6c71
-Verify all 11 files byte-for-byte. Stop on errors, extras or missing evidence.
-
-For Personal, protect every new file (including pin, licence and manifest)
-before writing. In Git's local info/exclude, add only missing exact file
-rules once between these two comment lines:
-# Begin architecture-first personal
-# End architecture-first personal
-Record ownership privately. For Shared, verify tracking and preserve raw bytes.
-For new installs only, copy the full skill into the project skills folder, keeping
-its name. Retain LICENSE and SHA256SUMS beside the pin. Never overwrite.
-Use existing lock conventions or .archfoundry/architecture-first/pin.json
-with name, scope, path, source, version, commit, installationMode (personal
-or shared), manifest, manifestSha256 and any active governance revision.
-
-For authorised governance, check all dependent skills. Reuse existing
-policy or copy the verified governance/ tree once outside skills to
-.archfoundry/governance/ with MIT notice. Verify all three file hashes
-against the selected policy's own trusted manifest. Check that a supported
-automatic entry exists before writing. Never overwrite project instructions.
-Record mode, scope, authority and basis, core path and revision in project
-policy. Name durable project locations for decisions and exceptions, using
-existing conventions or docs/decisions/ and docs/exceptions/. Chat alone
-is not a record. Do not create decisions or grant delivery rights at setup.
-Reuse or add one bounded
-auto-loaded pointer per assistant for task start and resumption.
-Personal requires supported private loading and no project-owned edits.
-Shared requires authorised additions and no private dependencies.
-Preserve narrower rules. Stop if discovery is unsupported. For standalone
-skip optional files and pointers and retain authorised opt-outs.
-Recheck hashes, visibility and staging. Undo only your changes on failure.
-
-Confirm skill path, policy path, revision, mode, scope and authority in a fresh session if permitted. Otherwise
-report discovery pending with exact steps. Report checks and gaps. Do not
-commit, push, publish or change global settings.
+Install ArchFoundry from https://github.com/abhilashghare/archfoundry into this project. Follow the repository's installation guide and ask me to confirm the required installation choices.
 ```
+
+| Personal | Shared |
+|---|---|
+| Individual use in this project | Authorised team adoption |
+| Local Git exclusions keep setup files out of tracking | Files are eligible for Git tracking after review |
+
+Neither option stages, commits or pushes. Choose governance independently. Start with **Advisory** for recorded human decisions unless existing rules or preferences apply. **Strict** requires formal approval. **Standalone** skips optional governance where permitted.
+
+[Install manually on Windows, macOS or Linux](guides/install.md#manual-installation) | [Add governance without reinstalling](guides/operations.md#add-governance-without-reinstalling) | [Test coverage](guides/install.md#tested-combinations)
 
 ### First assessment
 
